@@ -1,6 +1,15 @@
-# MDGL — MarkdownGL
+<h1 align="center">MDGL — MarkdownGL</h1>
 
-![A neon cube intro with a title, rendered as animated terminal braille cells](docs/media/neon-cube.gif)
+<p align="center">A small animation language that lives in a Markdown fence and plays as terminal cells — Go, Rust, C, TypeScript/JS and Python.</p>
+
+<p align="center">
+<a href="https://crates.io/crates/mdgl"><img src="https://img.shields.io/crates/v/mdgl" alt="crates.io"></a>
+<a href="https://pypi.org/project/mdgl/"><img src="https://img.shields.io/pypi/v/mdgl" alt="PyPI"></a>
+<a href="https://www.npmjs.com/package/@enmaq/mdgl"><img src="https://img.shields.io/npm/v/@enmaq/mdgl" alt="npm"></a>
+<a href="#licence"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center"><img src="docs/media/neon-cube.gif" width="880" alt="A neon cube intro with a title, rendered as animated terminal braille cells"></p>
 
 *A neon cube intro, rendered as animated terminal braille cells. [Full video](docs/media/neon-cube.mp4).*
 

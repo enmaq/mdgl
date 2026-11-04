@@ -2,7 +2,7 @@
 // order and semantic rules live in check.ts. Written from SPEC.md and the
 // conformance corpus only.
 
-declare const Buffer: { byteLength(s: string, enc: string): number };
+const utf8 = new TextEncoder();
 
 /** One diagnostic: 1-based line, 1-based UTF-8 byte column. */
 export interface Diag { line: number; col: number; message: string }
@@ -40,7 +40,7 @@ export interface Document { statements: Stmt[]; syntax?: Diag; inputError?: Diag
 
 export const MAX_INPUT = 256 * 1024;
 export const MAX_LINE = 16384;
-export const bytes = (s: string): number => Buffer.byteLength(s, 'utf8');
+export const bytes = (s: string): number => utf8.encode(s).length;
 
 class SyntaxErr { constructor(public d: Diag) {} }
 

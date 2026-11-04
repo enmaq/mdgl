@@ -3,10 +3,12 @@
 All notable changes to MDGL. The format follows [Keep a Changelog](https://keepachangelog.com/);
 0.x versions are unstable and may change the syntax between minor versions.
 
-## [Unreleased]
+## [0.4.0] - 2026-11-04
 
-- Documentation only: README section 'MDGL in a TLDRQ canvas' linking the public TLDRQ repository and its installation instructions, with an inline preview of the Kubernetes scene playing in a TLDRQ Canvas (media hosted in the TLDRQ repository); no code, API or version change.
-- Documentation only: the README now leads with the neon cube preview and lists the neon-cube, Kubernetes and LLM videos; no code, API or version change.
+- TypeScript browser player: `renderToElement`, themeable `mdgl.css`, and `<mdgl-player>` for inline or fetched scenes. Reuses terminal cells; bounded playback, pause/resume/cleanup, reduced-motion fallback and literal-source diagnostics. Browser APIs are separate subpath imports. Browser parsing now uses portable UTF-8 byte counts.
+
+- Documentation only: README section 'MDGL in a TLDRQ canvas' linking the public TLDRQ repository and its installation instructions, with an inline preview of the Kubernetes scene playing in a TLDRQ Canvas (media hosted in the TLDRQ repository); documentation update.
+- Documentation only: the README now leads with the neon cube preview and lists the neon-cube, Kubernetes and LLM videos; documentation update.
 
 ## [0.3.1] - 2026-10-11
 

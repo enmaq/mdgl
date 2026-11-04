@@ -1,2 +1,17 @@
 # Keep MDGL media as plain git blobs (not LFS) so the public snapshot carries real files.
 docs/media/** !filter !diff !merge binary
+
+# GitHub language bar: count the implementations, not generated tables, tests or docs.
+python/mdgl/_unicode15.py linguist-generated
+c/mdgl_unicode.h linguist-generated
+rust/src/width_tables.rs linguist-generated
+ts/src/unicode-tables.ts linguist-generated
+docs/** linguist-documentation
+rfcs/** linguist-documentation
+conformance/** linguist-documentation
+examples/** linguist-documentation
+scripts/** linguist-documentation
+**/tests/** linguist-documentation
+**/test/** linguist-documentation
+c/test_*.c linguist-documentation
+c/test_*.py linguist-documentation

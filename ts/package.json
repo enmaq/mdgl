@@ -1,6 +1,6 @@
 {
   "name": "@enmaq/mdgl",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "MDGL 0.1 parser, checker, evaluator, terminal-cell renderer and terminal player.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -9,7 +9,20 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    },
+    "./player": {
+      "types": "./dist/player.d.ts",
+      "default": "./dist/player.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.mjs"
+    },
+    "./mdgl.css": "./mdgl.css"
   },
   "publishConfig": {
     "access": "public"
@@ -20,15 +33,17 @@
     "README.md",
     "LICENSE-MIT",
     "LICENSE-APACHE",
-    "UNICODE-LICENSE.txt"
+    "UNICODE-LICENSE.txt",
+    "mdgl.css"
   ],
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p . && esbuild src/browser.ts --bundle --format=esm --target=es2020 --outfile=dist/browser.mjs",
     "prepack": "npm run build",
     "test:types": "tsc -p test/consumer",
     "test": "npm run build && npm run test:types && node --test test/*.test.js",
     "example:js": "npm run build && node examples/render.mjs",
-    "example:ts": "npm run build && tsc -p examples && node .examples/render.js"
+    "example:ts": "npm run build && tsc -p examples && node .examples/render.js",
+    "test:dom": "npm run build && node --test test/dom.test.js"
   },
   "repository": {
     "type": "git",
@@ -48,7 +63,9 @@
   ],
   "license": "MIT OR Apache-2.0",
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "esbuild": "0.24.2",
+    "jsdom": "22.1.0"
   },
   "bin": {
     "mdgl": "bin/mdgl.js",

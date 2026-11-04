@@ -1,0 +1,52 @@
+/* Variables inherit from the host; set them on mdgl-player or a wrapper to theme. */
+:root {
+  --mdgl-normal: #172033;
+  --mdgl-black: #000000;
+  --mdgl-red: #b42318;
+  --mdgl-green: #16713c;
+  --mdgl-yellow: #8b6100;
+  --mdgl-blue: #2459bd;
+  --mdgl-magenta: #9126a7;
+  --mdgl-cyan: #00788b;
+  --mdgl-white: #435069;
+  --mdgl-accent: #005fcc;
+  --mdgl-background: #f6f8fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mdgl-normal: #e6edf7;
+    --mdgl-black: #000000;
+    --mdgl-red: #ff7b72;
+    --mdgl-green: #7ee787;
+    --mdgl-yellow: #f2cc60;
+    --mdgl-blue: #79a9ff;
+    --mdgl-magenta: #e2a8ff;
+    --mdgl-cyan: #76e3ea;
+    --mdgl-white: #ffffff;
+    --mdgl-accent: #a5c8ff;
+    --mdgl-background: #111827;
+  }
+}
+mdgl-player { display: block; }
+.mdgl-frame {
+  display: block;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--mdgl-normal);
+  background: var(--mdgl-background);
+}
+.mdgl-frame > span { font: inherit; letter-spacing: inherit; }
+.mdgl-error { white-space: pre-wrap; overflow-wrap: anywhere; }
