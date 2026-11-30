@@ -3,6 +3,10 @@
 All notable changes to MDGL. The format follows [Keep a Changelog](https://keepachangelog.com/);
 0.x versions are unstable and may change the syntax between minor versions.
 
+## [0.4.1] - 2026-11-30
+
+- Go: `Scene.TextDiagnostics` reports wide glyphs that render as replacement characters and rect titles that are truncated.
+
 ## [0.4.0] - 2026-11-04
 
 - TypeScript browser player: `renderToElement`, themeable `mdgl.css`, and `<mdgl-player>` for inline or fetched scenes. Reuses terminal cells; bounded playback, pause/resume/cleanup, reduced-motion fallback and literal-source diagnostics. Browser APIs are separate subpath imports. Browser parsing now uses portable UTF-8 byte counts.

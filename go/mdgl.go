@@ -10,6 +10,7 @@ import (
 	"github.com/enmaq/mdgl/go/model"
 	"github.com/enmaq/mdgl/go/parse"
 	"github.com/enmaq/mdgl/go/render/cells"
+	"github.com/rivo/uniseg"
 )
 
 type Cell = cells.Cell
@@ -73,6 +74,41 @@ func (scene *Scene) FallbackFrame(cols, rows int) Cells {
 		return nil
 	}
 	return cells.Render(eval.At(scene.scene, scene.Fallback), min(cols, scene.scene.Width), min(rows, scene.scene.Height))
+}
+
+// TextDiagnostics reports text the cell renderer cannot show as written,
+// without changing parsing or rendering. An error names a grapheme wider
+// than one cell, which renders as U+FFFD; a warning names a rect title
+// longer than the rect's inner width, which is truncated.
+func (scene *Scene) TextDiagnostics() (errs, warnings []Diag) {
+	if scene == nil || scene.scene == nil {
+		return nil, nil
+	}
+	for _, actor := range scene.scene.Actors {
+		if actor.Text == "" || (actor.Kind != "text" && actor.Kind != "rect") {
+			continue
+		}
+		field := "text"
+		if actor.Kind == "rect" {
+			field = "title"
+		}
+		cells := 0
+		reported := false
+		clusters := uniseg.NewGraphemes(actor.Text)
+		for clusters.Next() {
+			cells++
+			if !reported && clusters.Width() > 1 {
+				errs = append(errs, Diag{Line: actor.Pos.Line, Col: actor.Pos.Col,
+					Message: fmt.Sprintf("actor %s %s: wide glyph %q renders as U+FFFD; use a one-cell character", actor.Name, field, clusters.Str())})
+				reported = true
+			}
+		}
+		if inner := int(max(0, actor.Width-2)); actor.Kind == "rect" && cells > inner {
+			warnings = append(warnings, Diag{Line: actor.Pos.Line, Col: actor.Pos.Col,
+				Message: fmt.Sprintf("actor %s title %d cells > inner width %d; truncated", actor.Name, cells, inner)})
+		}
+	}
+	return errs, warnings
 }
 func (scene *Scene) Active(time float64) bool {
 	return scene != nil && scene.scene != nil && model.Finite(time) && eval.Active(scene.scene, time)
